@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Panel - CDKeys SGCP{% endblock %}
+
+{% block content %}
+<h1>Panel principal</h1>
+<p class="subtitulo">Resumen general del sistema de codigos promocionales.</p>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="numero">{{ total }}</div>
+        <div class="etiqueta">Codigos totales</div>
+    </div>
+    <div class="stat-card">
+        <div class="numero">{{ activos }}</div>
+        <div class="etiqueta">Codigos activos</div>
+    </div>
+    <div class="stat-card">
+        <div class="numero">{{ total_usos }}</div>
+        <div class="etiqueta">Usos acumulados</div>
+    </div>
+</div>
+
+<div class="page-header">
+    <h2>Acciones rapidas</h2>
+</div>
+<div class="hero-actions" style="justify-content:flex-start;">
+    <a href="{{ url_for('codigos.nuevo') }}" class="btn btn-primary">+ Nuevo codigo</a>
+    <a href="{{ url_for('codigos.listar') }}" class="btn btn-outline">Ver todos los codigos</a>
+    <a href="{{ url_for('prediccion.predecir') }}" class="btn btn-outline">Predecir usos con IA</a>
+</div>
+{% endblock %}

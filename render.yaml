@@ -1,0 +1,31 @@
+# render.yaml -> Configuracion automatica para desplegar en Render.com
+# Render lee este archivo y crea el servicio web + la base de datos PostgreSQL.
+# Asi no tenes que configurar todo a mano en el panel.
+
+services:
+  # 1. El servicio web (la app Flask)
+  - type: web
+    name: cdkeys-prototipo
+    runtime: python
+    plan: free
+    # Comando que instala dependencias y entrena el modelo de IA antes de arrancar
+    buildCommand: "pip install -r requirements.txt && python ml/entrenar_modelo.py"
+    # Comando que arranca la app con Gunicorn (servidor de produccion)
+    startCommand: "gunicorn run:app"
+    envVars:
+      # SECRET_KEY: Render la genera sola de forma segura
+      - key: SECRET_KEY
+        generateValue: true
+      # FLASK_ENV en produccion
+      - key: FLASK_ENV
+        value: production
+      # DATABASE_URL: se conecta automaticamente a la base de datos de abajo
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cdkeys-db
+          property: connectionString
+
+# 2. La base de datos PostgreSQL (gratis)
+databases:
+  - name: cdkeys-db
+    plan: free

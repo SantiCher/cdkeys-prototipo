@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}{% if codigo %}Editar{% else %}Nuevo{% endif %} codigo - CDKeys SGCP{% endblock %}
+
+{#
+  Este formulario sirve para CREAR y para EDITAR.
+  - Si "codigo" existe -> estamos editando (precargamos sus datos).
+  - "datos" guarda lo que el usuario escribio si hubo un error de validacion.
+#}
+
+{% block content %}
+<div class="page-header">
+    <h1>{% if codigo %}Editar codigo{% else %}Nuevo codigo promocional{% endif %}</h1>
+</div>
+
+<div class="form-card">
+    <form method="POST">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="codigo">Codigo *</label>
+                <input type="text" id="codigo" name="codigo" placeholder="STREAMER10"
+                       value="{{ datos.get('codigo') or (codigo.codigo if codigo else '') }}" required>
+            </div>
+            <div class="form-group">
+                <label for="creador">Creador *</label>
+                <input type="text" id="creador" name="creador" placeholder="Nombre del streamer"
+                       value="{{ datos.get('creador') or (codigo.creador if codigo else '') }}" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="plataforma">Plataforma *</label>
+                <select id="plataforma" name="plataforma" required>
+                    {% set plat_actual = datos.get('plataforma') or (codigo.plataforma if codigo else '') %}
+                    {% for p in plataformas %}
+                        <option value="{{ p }}" {% if p == plat_actual %}selected{% endif %}>{{ p }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="estado">Estado</label>
+                {% set estado_actual = datos.get('estado') or (codigo.estado if codigo else 'Activo') %}
+                <select id="estado" name="estado">
+                    <option value="Activo" {% if estado_actual == 'Activo' %}selected{% endif %}>Activo</option>
+                    <option value="Inactivo" {% if estado_actual == 'Inactivo' %}selected{% endif %}>Inactivo</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="porcentaje_descuento">% Descuento *</label>
+                <input type="number" step="0.1" min="0" max="100" id="porcentaje_descuento" name="porcentaje_descuento"
+                       value="{{ datos.get('porcentaje_descuento') or (codigo.porcentaje_descuento if codigo else '') }}" required>
+            </div>
+            <div class="form-group">
+                <label for="porcentaje_comision">% Comision *</label>
+                <input type="number" step="0.1" min="0" max="100" id="porcentaje_comision" name="porcentaje_comision"
+                       value="{{ datos.get('porcentaje_comision') or (codigo.porcentaje_comision if codigo else '') }}" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="fecha_inicio">Fecha inicio *</label>
+                <input type="date" id="fecha_inicio" name="fecha_inicio"
+                       value="{{ datos.get('fecha_inicio') or (codigo.fecha_inicio.strftime('%Y-%m-%d') if codigo else '') }}" required>
+            </div>
+            <div class="form-group">
+                <label for="fecha_fin">Fecha fin *</label>
+                <input type="date" id="fecha_fin" name="fecha_fin"
+                       value="{{ datos.get('fecha_fin') or (codigo.fecha_fin.strftime('%Y-%m-%d') if codigo else '') }}" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="limite_usos">Limite de usos (0 = sin limite)</label>
+                <input type="number" min="0" id="limite_usos" name="limite_usos"
+                       value="{{ datos.get('limite_usos') or (codigo.limite_usos if codigo else 0) }}">
+            </div>
+            <div class="form-group">
+                <label for="usos_actuales">Usos actuales</label>
+                <input type="number" min="0" id="usos_actuales" name="usos_actuales"
+                       value="{{ datos.get('usos_actuales') or (codigo.usos_actuales if codigo else 0) }}">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+                {% if codigo %}Guardar cambios{% else %}Crear codigo{% endif %}
+            </button>
+            <a href="{{ url_for('codigos.listar') }}" class="btn btn-outline">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

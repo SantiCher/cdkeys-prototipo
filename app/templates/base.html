@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+{# base.html -> La PLANTILLA MADRE. Todas las demas paginas heredan de esta
+   usando el tag extends. Asi no repetimos el menu ni la estructura en cada
+   pagina. Este bloque usa comentarios de Jinja {# #} que SI son ignorados. #}
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CDKeys - Codigos Promocionales{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-inner">
+            <a href="{{ url_for('main.index') }}" class="brand">CD<span>Keys</span></a>
+            <nav class="nav-links">
+                {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('main.dashboard') }}">Panel</a>
+                    <a href="{{ url_for('codigos.listar') }}">Codigos</a>
+                    <a href="{{ url_for('prediccion.predecir') }}">Prediccion IA</a>
+                    <span class="nav-user">{{ current_user.nombre }}</span>
+                    <a href="{{ url_for('auth.logout') }}" class="btn btn-sm btn-outline">Salir</a>
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}">Iniciar sesion</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-sm btn-primary">Registrarse</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Mensajes flash: avisos de exito, error, etc. -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Aqui cada pagina inserta su contenido propio -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>CDKeys - Sistema de Gestion de Codigos Promocionales (SGCP) · Prototipo academico</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Crear cuenta - CDKeys SGCP{% endblock %}
+
+{% block content %}
+<div class="form-card form-auth">
+    <h1>Crear cuenta</h1>
+    <p class="subtitulo">Registra un nuevo administrador del sistema.</p>
+
+    <form method="POST" action="{{ url_for('auth.register') }}">
+        <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Contrasena</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Crear cuenta</button>
+    </form>
+
+    <p class="text-muted mt-2">
+        Ya tienes cuenta?
+        <a href="{{ url_for('auth.login') }}">Inicia sesion</a>.
+    </p>
+</div>
+{% endblock %}

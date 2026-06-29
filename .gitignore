@@ -1,0 +1,24 @@
+# Archivo de secretos: NUNCA debe subirse a GitHub
+.env
+
+# Entorno virtual de Python
+venv/
+env/
+.venv/
+
+# Base de datos local de SQLite
+*.db
+cdkeys.db
+
+# Cache de Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

@@ -1,0 +1,242 @@
+/* =========================================================
+   style.css  ->  Estilos de la aplicacion (tema oscuro gaming)
+   Paleta: azul oscuro de fondo, azul electrico de acento, texto claro.
+   ========================================================= */
+
+:root {
+    --fondo: #0f1626;
+    --fondo-tarjeta: #1a2238;
+    --borde: #2a3552;
+    --acento: #3b82f6;
+    --acento-hover: #2563eb;
+    --texto: #e8edf6;
+    --texto-suave: #9aa7c2;
+    --exito: #22c55e;
+    --peligro: #ef4444;
+    --aviso: #f59e0b;
+    --info: #38bdf8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ---------- Barra de navegacion ---------- */
+.navbar {
+    background-color: var(--fondo-tarjeta);
+    border-bottom: 1px solid var(--borde);
+}
+.navbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+.brand {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--texto);
+    text-decoration: none;
+    letter-spacing: -0.5px;
+}
+.brand span { color: var(--acento); }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+.nav-links a {
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+.nav-links a:hover { color: var(--texto); }
+.nav-user {
+    color: var(--acento);
+    font-weight: 600;
+}
+
+/* ---------- Contenedor principal ---------- */
+.container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    flex: 1;
+}
+
+/* ---------- Mensajes flash ---------- */
+.flash {
+    padding: 0.85rem 1.1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+.flash-success { background: rgba(34,197,94,0.12); color: var(--exito); border-color: var(--exito); }
+.flash-danger  { background: rgba(239,68,68,0.12); color: var(--peligro); border-color: var(--peligro); }
+.flash-warning { background: rgba(245,158,11,0.12); color: var(--aviso); border-color: var(--aviso); }
+.flash-info    { background: rgba(56,189,248,0.12); color: var(--info); border-color: var(--info); }
+
+/* ---------- Titulos ---------- */
+h1 { font-size: 1.9rem; margin-bottom: 0.5rem; }
+h2 { font-size: 1.4rem; margin-bottom: 1rem; }
+.subtitulo { color: var(--texto-suave); margin-bottom: 2rem; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+
+/* ---------- Grid de estadisticas ---------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.stat-card {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1.5rem;
+}
+.stat-card .numero { font-size: 2.2rem; font-weight: 800; color: var(--acento); }
+.stat-card .etiqueta { color: var(--texto-suave); font-size: 0.9rem; }
+
+/* ---------- Botones ---------- */
+.btn {
+    display: inline-block;
+    padding: 0.65rem 1.2rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s, opacity 0.15s;
+}
+.btn-primary { background: var(--acento); color: #fff; }
+.btn-primary:hover { background: var(--acento-hover); }
+.btn-outline { background: transparent; border: 1px solid var(--borde); color: var(--texto); }
+.btn-outline:hover { border-color: var(--acento); color: var(--acento); }
+.btn-danger { background: var(--peligro); color: #fff; }
+.btn-danger:hover { opacity: 0.85; }
+.btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+
+/* ---------- Encabezado de pagina con boton ---------- */
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* ---------- Tablas ---------- */
+.tabla-wrapper { overflow-x: auto; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--fondo-tarjeta);
+    border-radius: 12px;
+    overflow: hidden;
+}
+th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+    font-size: 0.92rem;
+}
+th { background-color: #161e33; color: var(--texto-suave); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+tr:last-child td { border-bottom: none; }
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.badge-activo   { background: rgba(34,197,94,0.15); color: var(--exito); }
+.badge-inactivo { background: rgba(239,68,68,0.15); color: var(--peligro); }
+
+/* ---------- Formularios ---------- */
+.form-card {
+    background-color: var(--fondo-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 600px;
+}
+.form-auth { margin: 2rem auto; }
+.form-group { margin-bottom: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
+}
+input, select {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    background-color: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    color: var(--texto);
+    font-size: 0.95rem;
+}
+input:focus, select:focus { outline: none; border-color: var(--acento); }
+.form-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+
+/* ---------- Resultado de la prediccion IA ---------- */
+.resultado-ia {
+    background: linear-gradient(135deg, rgba(59,130,246,0.15), rgba(59,130,246,0.05));
+    border: 1px solid var(--acento);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    text-align: center;
+}
+.resultado-ia .big-numero { font-size: 3rem; font-weight: 800; color: var(--acento); }
+
+/* ---------- Hero (pagina de inicio) ---------- */
+.hero { text-align: center; padding: 3rem 1rem; }
+.hero h1 { font-size: 2.6rem; }
+.hero p { color: var(--texto-suave); font-size: 1.15rem; max-width: 600px; margin: 1rem auto 2rem; }
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Footer ---------- */
+.footer {
+    border-top: 1px solid var(--borde);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+}
+.text-muted { color: var(--texto-suave); }
+.mt-2 { margin-top: 1rem; }

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - CDKeys SGCP{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Sistema de Gestion de <br>Codigos Promocionales</h1>
+    <p>
+        Administra los codigos de descuento de tus creadores de contenido y
+        predice cuantos usos tendra cada codigo con inteligencia artificial.
+    </p>
+    <div class="hero-actions">
+        <a href="{{ url_for('auth.login') }}" class="btn btn-primary">Iniciar sesion</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Crear cuenta</a>
+    </div>
+</section>
+{% endblock %}

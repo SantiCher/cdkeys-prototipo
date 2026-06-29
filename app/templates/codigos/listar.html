@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Codigos - CDKeys SGCP{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Codigos promocionales</h1>
+        <p class="text-muted">Gestiona todos los codigos (crear, editar, eliminar).</p>
+    </div>
+    <a href="{{ url_for('codigos.nuevo') }}" class="btn btn-primary">+ Nuevo codigo</a>
+</div>
+
+{% if codigos %}
+<div class="tabla-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Codigo</th>
+                <th>Creador</th>
+                <th>Plataforma</th>
+                <th>Descuento</th>
+                <th>Comision</th>
+                <th>Vigencia</th>
+                <th>Usos</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for c in codigos %}
+            <tr>
+                <td><strong>{{ c.codigo }}</strong></td>
+                <td>{{ c.creador }}</td>
+                <td>{{ c.plataforma }}</td>
+                <td>{{ c.porcentaje_descuento }}%</td>
+                <td>{{ c.porcentaje_comision }}%</td>
+                <td>{{ c.fecha_inicio.strftime('%d/%m/%Y') }} - {{ c.fecha_fin.strftime('%d/%m/%Y') }}</td>
+                <td>{{ c.usos_actuales }}{% if c.limite_usos %}/{{ c.limite_usos }}{% endif %}</td>
+                <td>
+                    {% if c.estado == 'Activo' %}
+                        <span class="badge badge-activo">Activo</span>
+                    {% else %}
+                        <span class="badge badge-inactivo">Inactivo</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div style="display:flex; gap:0.4rem;">
+                        <a href="{{ url_for('codigos.editar', id=c.id) }}" class="btn btn-sm btn-outline">Editar</a>
+                        <form method="POST" action="{{ url_for('codigos.eliminar', id=c.id) }}"
+                              onsubmit="return confirm('Seguro que deseas eliminar el codigo {{ c.codigo }}?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="tarjeta">
+    <p class="text-muted">Todavia no hay codigos cargados. Crea el primero con el boton "+ Nuevo codigo".</p>
+</div>
+{% endif %}
+{% endblock %}
